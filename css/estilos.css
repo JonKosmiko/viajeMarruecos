@@ -1,0 +1,379 @@
+/* FUENTES */
+@font-face { font-family: SpecialElite; src: url("../fuentes/SpecialElite-Regular.ttf") format("truetype"); }
+@font-face { font-family: Konstruktor; src: url("../fuentes/Konstruktor.otf") format("opentype"); }
+
+:root {
+    --color_fondo: #ff0000;
+    --color_fondoVinetas: #020607;
+    --color_bordes: #e4c59e;
+    --color_acentos: #1563b3;
+    --color_texto: #2c3e50;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+body {
+    margin: 0;
+    height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    background-color: var(--color_fondo);
+    font-family: SpecialElite, sans-serif;
+    color: var(--color_texto);
+    border: 6px solid var(--color_bordes);
+
+    overflow: hidden;
+}
+
+main { width: 100%; height:100%; max-width: 500px; z-index: 1; }
+
+/* HEADER Y FOOTER */
+header{
+    padding: 30px 0px;
+    height: 18%;
+    
+    text-align: center;
+    
+    cursor: pointer;
+    
+    color: white;
+    font-family: Konstruktor, sans-serif;
+    text-shadow: 2px 2px var(--color_acentos);
+
+    h1{
+        margin: 0;
+        margin-bottom: -10px;
+        font-size: 3.5rem;
+    }
+
+    h2{
+        margin: 0;
+        font-size: 2.5rem;
+    }
+}
+
+
+footer{
+    
+    height: 20%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .textoFooterA{
+        position: absolute;
+        position: absolute;
+        left: 5%;
+        bottom: -1.6%;
+        color: white;
+        font-family: Konstruktor, sans-serif;
+    }
+    .textoFooterB{
+        position: absolute;
+        position: absolute;
+        right: 7.5%;
+        bottom: -1.6%;
+        color: white;
+        font-family: Konstruktor, sans-serif;
+    }
+
+    div {
+        position: absolute;
+        height: 14%;
+        width: 34%;
+        border: 6px solid var(--color_bordes);
+        outline-offset: -5%;
+        border-top-left-radius: 50%;
+        border-top-right-radius: 50%;
+        bottom: 0%;
+        background-color: var(--color_fondo);
+    }
+
+    svg {
+        position: relative;
+        width: 157%;
+        height: 102%;
+        opacity: 100%;
+        left: -18%;
+        top: -3%;
+    }
+    
+}
+
+/* VIÑETAS */
+.vineta {
+    padding: 25px;
+    height: 75vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    background-color: var(--color_fondoVinetas);
+    color: var(--color_bordes);
+    border: 6px solid var(--color_bordes);
+    border-radius: 65px;
+
+    animation: slideIn 0.4s ease-out;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.titulo-vineta {
+    margin: 0 0 15px 0;
+    padding-bottom: 5px;
+
+    text-align: left;
+    
+    font-family: Konstruktor, sans-serif;
+    font-size: 1.6rem;
+    color: var(--color_acentos);
+}
+
+.cuerpo-texto { 
+    line-height: 1.5; 
+    font-size: 1.3rem;
+    word-wrap: break-word;
+}
+
+.contenedor-img-app{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.contenedor-img-app img {
+    filter: sepia(0.3) brightness(0.9); /* Refuerza el look de papel */
+    border: 8px solid #fff;
+    border-bottom: 30px solid #fff; /* Estilo Polaroid/Postal antigua */
+    box-shadow: 2px 5px 15px rgba(0,0,0,0.3);
+    transform: rotate(-1deg); /* Un toque de imperfección */
+    max-width: 97%;
+    max-height: 395px;
+    object-fit: cover;
+    margin-bottom: 13px;
+}
+
+
+/* DIALOG Y EDITOR */
+dialog {
+    width: 90%;
+    max-width: 450px;
+    border-radius: 20px;
+    border: none;
+    padding: 20px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+    background: var(--color_fondo);
+}
+
+dialog::backdrop { background: rgba(0,0,0,0.7); }
+
+#editorContenedor {
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    margin: 10px 0;
+    background: #fff;
+    overflow: hidden;
+}
+
+.toolbar { background: #f8f8f8; padding: 8px; border-bottom: 1px solid #ddd; display: flex; gap: 5px; }
+
+#nuevoTexto {
+    min-height: 150px;
+    max-height: 300px;
+    padding: 15px;
+    outline: none;
+    font-size: 1.1rem;
+    overflow-y: auto;
+    font-family: sans-serif; /* Para escribir mejor */
+}
+
+/* PLACEHOLDER PARA EL EDITOR */
+#nuevoTexto:empty:before {
+    content: "Escribe tu historia...";
+    color: #aaa;
+}
+
+/* SELECTOR MODO (Glider) */
+.selector-modo {
+    display: flex;
+    position: relative;
+    background: rgba(0,0,0,0.1);
+    padding: 2px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.selector-modo input { display: none; }
+.selector-modo label { flex: 1; text-align: center; padding: 10px; z-index: 1; cursor: pointer; font-size: 0.9rem; }
+.glider {
+    position: absolute;
+    height: calc(100% - 4px);
+    width: calc(50% - 2px);
+    background: white;
+    border-radius: 8px;
+    transition: 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+#modo_editarVineta:checked ~ .glider { transform: translateX(100%); }
+
+/* INPUTS */
+#inputEncabezado, #tipoVineta, #inputUrlImagen {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-size: 1rem;
+}
+
+/* BOTONES */
+.btn-tool { border: 1px solid #ddd; padding: 5px 12px; border-radius: 5px; cursor: pointer; background: white; font-size: 0.8rem; }
+.btn-tool.active { background: var(--color_acentos); color: white; border-color: var(--color_acentos); }
+
+#botonesFormulario { display: flex; gap: 10px; margin-top: 15px; }
+#botonesFormulario button { flex: 1; padding: 15px; border-radius: 12px; border: none; cursor: pointer; font-weight: bold; font-size: 1rem; }
+#btnCerrar { background: #eee; color: #333; }
+#btnGuardar { background: var(--color_acentos); color: white; }
+
+/* GRID DE GESTIÓN */
+#gridGestion {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: var(--color_fondo);
+    z-index: 1000;
+    padding: 20px;
+    overflow-y: auto;
+    display: none;
+}
+
+#gridGestion header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+#btnCerrarGrid {
+    background: var(--color_acentos);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+#listaSortable {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* En móvil mejor de 2 en 2 */
+    gap: 15px;
+}
+
+.item-grid {
+    background: white;
+    padding: 8px;
+    border-radius: 12px;
+    font-size: 0.7rem;
+    height: 130px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    cursor: grab;
+}
+
+.item-grid img, .placeholder-grid {
+    width: 100%;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: #eee;
+    margin-bottom: 5px;
+}
+
+.placeholder-grid {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: #ccc;
+    font-family: Kablammo;
+}
+
+.item-grid p { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.sortable-ghost { opacity: 0; }
+
+.item-grid {
+    position: relative; /* Para posicionar la X respecto a la tarjeta */
+}
+
+.btn-borrar-vineta {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #ff4444;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    z-index: 10;
+}
+
+.item-grid p {
+    pointer-events: none; /* Para que el click siempre caiga en el div principal */
+}
+
+.cuerpo-texto a {
+    color: #a52a2a;
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+.popover-link {
+    position: absolute; /* Cambiado de fixed a absolute */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4); /* Un poco más de sombra para que destaque */
+    z-index: 2000; /* Asegura que esté por encima de los inputs del modal */
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border: 1px solid #a52a2a; /* Borde sutil con tu color del viaje */
+    width: 80%; /* Para que en móvil no se vea raro */
+    max-width: 300px;
+}
+
+.popover-link input {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.popover-botones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+#btnConfirmarLink { background: #a52a2a; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; }
+#btnCancelarLink { background: #eee; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; }
